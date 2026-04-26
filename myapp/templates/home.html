@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+  <div class="grey-bg container-fluid mt-3">
+  <section id="minimal-statistics">
+
+
+    <div class="row">
+
+      <div class="col-xl-4 col-sm-6 col-12"> 
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body">
+              <div class="media d-flex">
+                <div class="align-self-center">
+                  <i class="icon-pencil primary font-large-2 float-left"></i>
+                </div>
+                <div class="media-body text-right">
+                  <h3>{{ total_consumed }}</h3>
+                  <span>Total Calories Consumed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+     
+      <div class="col-xl-4 col-sm-6 col-12"> 
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body">
+              <div class="media d-flex">
+                <div class="align-self-center">
+                  <i class="icon-pencil primary font-large-2 float-left"></i>
+                </div>
+                <div class="media-body text-right">
+                  <h3>{{BMR}}</h3>
+                  <span>Total Calories Needed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+       <div class="col-xl-4 col-sm-6 col-12"> 
+        <div class="card">
+          <div class="card-content">
+            <div class="card-body">
+              <div class="media d-flex">
+                <div class="align-self-center">
+                  <i class="icon-pencil primary font-large-2 float-left"></i>
+                </div>
+                <div class="media-body text-right">
+                  <h3>{{ total_remaining }}</h3>
+                  <span>Total Calories Remaining Needed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </div>
+</section>
+</div>
+  <div class="grey-bg container-fluid mt-3">
+    <div class="table-title">Calories Earnd</div>
+    <div><a href="{% url 'add_calorie_entry' %}">Add New Entry</a></div>
+<div class="table-responsive">
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Item Name</th>
+      <th scope="col">Calories</th>
+      <th scope="col">Date</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in daily_calories %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ entry.item_name }}</td>
+      <td>{{ entry.calories }}</td>
+      <td>{{ entry.date }}</td>
+      <td>
+        <a href="{% url 'edit_calorie_entry' entry.id %}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'delete_calorie_entry' entry.id %}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+     
+</div>
+</div>
+
+  <div class="grey-bg container-fluid mt-3">
+    <div class="table-title">Calories Chart Daily</div>
+
+<div class="table-responsive">
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+
+
+      <th scope="col">Date</th>
+      <th scope="col">Total Earn</th>
+      <th scope="col">Total Needed</th>
+      <th scope="col">Total Deficit</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in daily_total %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ entry.date }}</td>
+      <td>{{ entry.daily_total_calories_earned }}</td>
+      <td>{{ entry.daily_total_calories_needed }}</td>
+      <td>{{ entry.daily_total_calories_deficit }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+     
+</div>
+</div>
+{% endblock content %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+input[type=text], select {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+
+</style>
+  <h2>User Profile</h2>
+   <a href="{% url 'update_profile' %}">Edit Profile</a>
+
+<div>
+  <form action="">
+    <label for="fname"> Name</label>
+    <input type="text" value="{{ user.profile.name }}" readonly>
+
+    <label for="lname">Age</label>
+    <input type="text" id="lname" name="lastname" value="{{ user.profile.age }}" readonly>
+
+    <label for="country">Gender</label>
+    <select id="country" name="country" disabled>
+      <option value="male" {% if user.profile.gender == "male" %}selected{% endif %}>Male</option>
+      <option value="female" {% if user.profile.gender == "female" %}selected{% endif %}>Female</option>
+      <option value="other" {% if user.profile.gender == "other" %}selected{% endif %}>Other</option>
+    </select>
+
+    <label for="lname">Weight (kg)</label>
+    <input type="text" id="weight" name="weight" value="{{ user.profile.weight }}" readonly>
+
+    <label for="lname">Height (cm)</label>
+    <input type="text" id="height" name="height" value="{{ user.profile.height }}" readonly>
+
+    <input type="submit" value="Submit">
+  </form>
+</div>
+
+
+
+
+{% endblock content %}
